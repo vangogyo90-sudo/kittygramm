@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=1
+      - POSTGRES_DB=kitty_db
+      - POSTGRES_USER=kitty_user
+      - POSTGRES_PASSWORD=kitty_pass
+      - POSTGRES_HOST=db
+      - POSTGRES_PORT=5432
+    depends_on:
+      - db
+    command: python manage.py runserver 0.0.0.0:8000
+
+  db:
+    image: postgres:14
+    restart: always
+    environment:
+      POSTGRES_DB: kitty_db
+      POSTGRES_USER: kitty_user
+      POSTGRES_PASSWORD: kitty_pass
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
